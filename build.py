@@ -377,6 +377,13 @@ def build_listen():
             "url": "https://open.spotify.com/playlist/2YcKcfRo9UpMkeuaNj3Qme",
             "button": "Open playlist on Spotify",
         },
+        "this-is-ydil-woods": {
+            "title": "This is Ydil Woods",
+            "sub": "My latest trance & progressive tracks in one playlist — follow it on Spotify",
+            "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8470ca00a052c2ba5a91be337c",
+            "url": "https://open.spotify.com/playlist/3HoC0gKfy1voxDUtyhHYcq",
+            "button": "Open playlist on Spotify",
+        },
     }
     for slug, p in pages.items():
         u = json.dumps(p["url"])
