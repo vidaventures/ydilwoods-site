@@ -156,7 +156,7 @@ def shell(title, desc, body, canonical, og_image=None, depth=0, jsonld=None):
 </main>
 <footer>
   <div>© {TODAY[:4]} Ydil Woods · @ydilwoods</div>
-  <div><a href="{ART['spotify']}">Spotify</a><a href="{ART['soundcloud']}">SoundCloud</a><a href="{ART['instagram']}">Instagram</a><a href="{ART['youtube']}">YouTube</a></div>
+  <div><a href="{ART['spotify']}">Spotify</a><a href="{ART['apple']}">Apple Music</a><a href="{ART['soundcloud']}">SoundCloud</a><a href="{ART['instagram']}">Instagram</a><a href="{ART['youtube']}">YouTube</a></div>
 </footer>
 </body>
 </html>"""
@@ -246,7 +246,7 @@ For fans of Ben Gold and Ralphie B. <a href="/about/" style="color:var(--gold)">
 </div></div></section>"""
     ld = {"@context": "https://schema.org", "@type": "MusicGroup", "name": "Ydil Woods",
           "genre": "Uplifting Trance", "url": SITE,
-          "sameAs": [ART["spotify"], ART["instagram"], ART["youtube"]]}
+          "sameAs": [ART["spotify"], ART["apple"], ART["instagram"], ART["youtube"]]}
     desc = "Official website of Ydil Woods. Euphoric, melody-first uplifting trance."
     write("index.html", shell("Ydil Woods — Uplifting Trance", desc, hero + embed + reel + music + about, SITE + "/",
                               og_image=big_cover(hero_r.get("cover")), jsonld=ld))
@@ -303,6 +303,7 @@ def build_links():
         items.append(f'  <a class="biglink" href="/{r["slug"]}/"><span>Stream: {esc(r["title"])}</span></a>')
     items += [
         f'  <a class="biglink" href="{ART["spotify"]}"><span>Spotify — all music</span></a>',
+        f'  <a class="biglink" href="{ART["apple"]}"><span>Apple Music — all music</span></a>',
         f'  <a class="biglink" href="{ART["youtube"]}"><span>YouTube</span></a>',
         f'  <a class="biglink" href="{ART["soundcloud"]}"><span>SoundCloud</span></a>',
         '  <a class="biglink" href="/"><span>YdilWoods.com</span></a>',
@@ -406,6 +407,46 @@ try{{fbq('trackCustom','Hypeddit Smart Link Click')}}catch(x){{}}setTimeout(go,3
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={PIXEL_ID}&ev=PageView&noscript=1"></noscript>
 </body></html>""")
 
+def build_free():
+    """Gratis extended-downloads: /free/<slug>/ (Sender-formulier) + /dl/<token>/<file>.mp3 (alleen via de mail)."""
+    path = os.path.join(ROOT, "data", "free.json")
+    if not os.path.exists(path):
+        return
+    cfg = json.load(open(path))
+    for t in cfg["tracks"]:
+        src = os.path.join(ROOT, cfg["mp3_dir"], t["file"])
+        if os.path.exists(src):
+            dst = os.path.join(OUT, "dl", t["token"], f"ydil-woods-{t['slug']}-extended-mix.mp3")
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy(src, dst)
+    titles = {t["slug"]: t["title"] for t in cfg["tracks"]}
+    for slug, form_id in cfg["forms"].items():
+        title = titles[slug]
+        cover = f"assets/free/{slug}.jpg"
+        if os.path.exists(os.path.join(ROOT, cover)):
+            os.makedirs(os.path.join(OUT, "assets", "free"), exist_ok=True)
+            shutil.copy(os.path.join(ROOT, cover), os.path.join(OUT, cover))
+        write(f"free/{slug}/index.html", f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free download: {esc(title)} (Extended Mix) — Ydil Woods</title>
+<meta property="og:title" content="Free download: {esc(title)} (Extended Mix)"><meta property="og:image" content="{SITE}/{cover}">
+<link rel="icon" href="/assets/yw-logo.png">
+<script>(function(s,e,n,d,er){{s['Sender']=er;s[er]=s[er]||function(){{(s[er].q=s[er].q||[]).push(arguments)}},s[er].l=1*new Date();
+s[er].on=function(event,callback){{s[er].listeners=s[er].listeners||{{}};(s[er].listeners[event]=s[er].listeners[event]||[]).push(callback)}};
+var a=e.createElement(n),m=e.getElementsByTagName(n)[0];a.async=1;a.src=d;m.parentNode.insertBefore(a,m)}})
+(window,document,'script','https://cdn.sender.net/accounts_resources/universal.js','sender');sender('{cfg["sender_account"]}')</script>
+<style>body{{background:#0b0b14;color:#eee;font-family:system-ui,sans-serif;margin:0;text-align:center}}
+main{{padding:32px 16px 48px;max-width:440px;margin:0 auto}}img.cover{{width:100%;max-width:300px;border-radius:12px;box-shadow:0 10px 40px #0008}}
+h1{{font-size:1.5rem;margin:20px 0 6px}}p{{color:#aab;margin:0 0 18px;line-height:1.5}}.form{{background:#fff;border-radius:12px;padding:4px;color:#111;text-align:left}}
+small{{display:block;color:#778;margin-top:16px;font-size:.8rem}}small a{{color:#9ad}}</style>
+</head><body><main>
+<img class="cover" src="/{cover}" alt="{esc(title)}" width="300" height="300">
+<h1>{esc(title)} (Extended Mix)</h1>
+<p>Free download, 320 kbps MP3. Leave your email and the download link lands in your inbox right away.</p>
+<div class="form"><div style="text-align:left" class="sender-form-field" data-sender-form-id="{form_id}"></div></div>
+<small>No spam: only the free track and news about new Ydil Woods music. Unsubscribe with one click. <a href="/">ydilwoods.com</a></small>
+</main></body></html>""")
+
 def write(rel, content):
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -433,6 +474,7 @@ def main():
     build_about()
     build_go()
     build_listen()
+    build_free()
     build_meta()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"Built {n} files into public/ ({len(RELEASES)} release pages)")
