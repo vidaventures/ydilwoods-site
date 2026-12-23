@@ -1,0 +1,45 @@
+{
+  "sender_account": "505e52d6059743",
+  "forms": {
+    "northern-lights": "e314z4"
+  },
+  "mp3_dir": "../../03_Merk/email/downloads",
+  "tracks": [
+    {
+      "slug": "northern-lights",
+      "title": "Northern Lights",
+      "file": "Ydil Woods - Northern Lights (Extended Mix).mp3",
+      "token": "1l3uCH3Zxnhs"
+    },
+    {
+      "slug": "heart-is-pumping",
+      "title": "Heart is Pumping",
+      "file": "Ydil Woods - Heart is Pumping (Extended Mix).mp3",
+      "token": "gSkX1fRJnn2n"
+    },
+    {
+      "slug": "lydia-5th-heaven",
+      "title": "Lydia (5th Heaven Tribute Mix)",
+      "file": "Ydil Woods - Lydia (5th Heaven Tribute Mix) (Extended Mix).mp3",
+      "token": "ZVMYjZMEwIOH"
+    },
+    {
+      "slug": "pure-energy",
+      "title": "Pure Energy",
+      "file": "Ydil Woods - Pure Energy (Extended Mix).mp3",
+      "token": "Q1WegGPI9nSS"
+    },
+    {
+      "slug": "classic-journey",
+      "title": "Classic Journey",
+      "file": "Ydil Woods - Classic Journey (Extended Mix).mp3",
+      "token": "NIm1VOCGaka0"
+    },
+    {
+      "slug": "infinite-embrace",
+      "title": "Infinite Embrace",
+      "file": "Ydil Woods - Infinite Embrace (Extended Mix).mp3",
+      "token": "4p-ZdWrYyB1Z"
+    }
+  ]
+}
