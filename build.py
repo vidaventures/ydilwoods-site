@@ -347,6 +347,8 @@ def build_meta():
     sm += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    # gratis downloads: niet indexeren (ook de mp3's zelf), Mark 23-12
+    write("_headers", "/dl/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n/free/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n")
     write("404.html", shell("Not found — Ydil Woods", "Page not found.",
         '<section style="text-align:center;padding:16vh 5vw"><h1 class="display" style="font-size:64px">Lost in the <em>drop</em></h1>'
         '<p style="color:var(--muted);margin:20px 0 34px">This page doesn\'t exist.</p>'
